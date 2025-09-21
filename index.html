@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohd Akibuddin - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-color: #121212;
+            --card-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --primary-color: #00bcd4;
+            --accent-color: #008ba3;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Light theme colors */
+        .light-theme {
+            --bg-color: #f0f0f0;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --primary-color: #008ba3;
+            --accent-color: #00bcd4;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- Scroll reveal effect --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Custom Styles for better aesthetics --- */
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px var(--shadow-color);
+            border-color: var(--primary-color);
+        }
+        
+        .animated-link {
+            position: relative;
+        }
+
+        .animated-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .animated-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Hamburger menu styling */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                right: 0;
+                width: 100%;
+                background-color: var(--card-color);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 1rem 0;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 0.75rem 1rem;
+                text-align: center;
+            }
+
+            .hamburger-menu {
+                display: block;
+            }
+        }
+        @media (min-width: 769px) {
+            .hamburger-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-700 selection:text-white">
+
+    <!-- Header and Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-black bg-opacity-70 backdrop-blur-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white tracking-widest fade-in">PORTFOLIO</a>
+            <div id="nav-links" class="nav-links flex space-x-6 text-gray-300 md:flex">
+                <a href="#about" class="animated-link hover:text-white transition-colors duration-300">About</a>
+                <a href="#projects" class="animated-link hover:text-white transition-colors duration-300">Projects</a>
+                <a href="#contact" class="animated-link hover:text-white transition-colors duration-300">Contact</a>
+            </div>
+            <!-- Hamburger Menu Button -->
+            <button id="hamburger-btn" class="hamburger-menu text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4">
+        <!-- About Section -->
+        <section id="about" class="min-h-screen flex items-center justify-center pt-24 pb-12">
+            <div class="max-w-4xl text-center reveal">
+                <h1 class="text-6xl md:text-8xl font-bold mb-4 leading-tight text-white fade-in">Hello, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-600">Mohd Akibuddin</span>.</h1>
+                <p class="text-xl md:text-2xl text-gray-400 mb-8 fade-in">Backend Developer with 3 years of experience building scalable web applications using Ruby on Rails, MySQL, and APIs like Twilio and Stripe. Skilled in developing secure, efficient backend systems for event management and e-commerce platforms. Passionate about optimizing user experiences and delivering measurable business impact.</p>
+                <a href="#projects" class="inline-block px-8 py-4 rounded-full font-semibold bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white shadow-lg transform transition-all duration-300 hover:scale-105">View My Work</a>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24">
+            <h2 class="text-5xl font-bold text-center mb-16 text-white reveal">My Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="card p-6 rounded-lg reveal">
+                    <h3 class="text-2xl font-bold text-white mb-2">Join Talent e-Learn</h3>
+                    <p class="text-gray-400 mb-4">An educational platform with an engineered MySQL database schema and RESTful APIs for course enrolment and assessments.</p>
+                </div>
+                <!-- Project 2 -->
+                <div class="card p-6 rounded-lg reveal">
+                    <h3 class="text-2xl font-bold text-white mb-2">In It Together</h3>
+                    <p class="text-gray-400 mb-4">An event management platform with RESTful APIs for event scheduling, real-time updates, and secure Stripe integration for ticketing.</p>
+                </div>
+                <!-- Project 3 -->
+                <div class="card p-6 rounded-lg reveal">
+                    <h3 class="text-2xl font-bold text-white mb-2">Allya</h3>
+                    <p class="text-gray-400 mb-4">A construction vehicle rental platform featuring real-time chat, optimized database queries, and Twilio integration for notifications.</p>
+                </div>
+                <!-- Project 4 -->
+                <div class="card p-6 rounded-lg reveal">
+                    <h3 class="text-2xl font-bold text-white mb-2">Avinash Motorcycle</h3>
+                    <p class="text-gray-400 mb-4">An e-commerce platform with an optimized MySQL schema for product listings and integrations with WhatsApp API and Termii for customer engagement.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="min-h-screen flex items-center justify-center py-24">
+            <div class="max-w-xl text-center reveal">
+                <h2 class="text-5xl font-bold mb-4 text-white">Get In Touch</h2>
+                <p class="text-gray-400 mb-8">Feel free to reach out to me for collaborations, questions, or just to say hello. I'm always open to new opportunities!</p>
+                <div class="space-y-4 flex flex-col items-center">
+                    <a href="mailto:akeebudeen786@gmail.com" class="inline-block px-8 py-4 rounded-full font-semibold bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white shadow-lg transform transition-all duration-300 hover:scale-105">Send Email</a>
+                    <a href="https://www.linkedin.com/in/mohd-akibuddin/" target="_blank" class="text-cyan-400 hover:text-cyan-200 transition-colors duration-300 flex items-center space-x-2">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.694c0-1.353-.024-3.093-1.884-3.093-1.886 0-2.175 1.474-2.175 3.004v5.783h-3.554V9h3.415v1.561h.047c.473-.896 1.624-1.884 3.364-1.884 3.593 0 4.256 2.365 4.256 5.432v6.241zM5.158 7.202c-.002-1.216.924-2.19 2.191-2.191 1.267 0 2.192.975 2.192 2.191-.001 1.215-.925 2.189-2.192 2.189-1.266 0-2.19-.974-2.191-2.189zM10.129 20.452h-3.555V9h3.555v11.452zM22.225 0H1.771C.794 0 0 .794 0 1.771v20.459c0 .977.794 1.77 1.771 1.77h20.458c.977 0 1.771-.793 1.771-1.771V1.771C24 .794 23.206 0 22.225 0z"></path></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/DEVELSTAR" target="_blank" class="text-cyan-400 hover:text-cyan-200 transition-colors duration-300 flex items-center space-x-2">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.602.11.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.332-1.756-1.332-1.756-1.088-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.492.998.109-.778.419-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.381 1.236-3.22-.124-.3-.536-1.523.117-3.176 0 0 1.006-.322 3.303 1.23.953-.264 1.961-.396 2.964-.399 1.003.003 2.011.135 2.964.399 2.296-1.552 3.302-1.23 3.302-1.23.653 1.653.24 2.876.118 3.176.768.839 1.234 1.91 1.234 3.22 0 4.61-2.802 5.626-5.474 5.925.43.37.818 1.127.818 2.275 0 1.643-.015 2.969-.015 3.374 0 .319.217.691.825.575C20.565 21.808 24 17.302 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black bg-opacity-70 text-gray-500 text-center py-6 mt-12">
+        <p>&copy; 2024 Mohd Akibuddin. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="fixed bottom-6 right-6 p-3 rounded-full bg-gray-800 text-white shadow-lg z-50 transition-colors duration-300 hover:bg-gray-700 animate-[float_3s_ease-in-out_infinite]">
+        <svg id="sun-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <svg id="moon-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 64, // Offset for fixed header
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll-reveal animations
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Stop observing once revealed
+                }
+            });
+        }, {
+            threshold: 0.1, // Trigger when 10% of the element is visible
+            rootMargin: "0px 0px -100px 0px"
+        });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Hamburger menu functionality
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu when a link is clicked on mobile
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                }
+            });
+        });
+
+        // Light/Dark theme toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            const isLightTheme = document.body.classList.contains('light-theme');
+            if (isLightTheme) {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
